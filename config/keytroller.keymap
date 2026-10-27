@@ -1,16 +1,346 @@
+/*
+ * Copyright (c) 2020 The ZMK Contributors
+ *
+ * SPDX-License-Identifier: MIT
+ */
+
+#define ZMK_POINTING_DEFAULT_MOVE_VAL 1500
+#define ZMK_POINTING_DEFAULT_SCRL_VAL 20
+
 #include <behaviors.dtsi>
+#include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/outputs.h>
+#include <dt-bindings/zmk/pointing.h>
+
+#define DEFAULT 0
+#define NAV 1
+#define SYMB 2
+#define FUNC 3
+
+&sk {
+    release-after-ms = <500>;
+    quick-release;
+};
+
+&lt {
+    flavor = "balanced";
+    tapping-term-ms = <150>;
+    quick-tap-ms = <200>;
+};
+
+// &mmv {
+// time-to-max-speed-ms = <300>;
+// acceleration-exponent = <1>;
+// };
 
 / {
+    combos {
+        compatible = "zmk,combos";
+
+        z {
+            timeout-ms = <40>;
+            key-positions = <11 12>;
+            bindings = <&kp Z>;
+            layers = <0>;
+        };
+
+        b {
+            timeout-ms = <40>;
+            key-positions = <12 13>;
+            bindings = <&kp B>;
+            layers = <0>;
+        };
+
+        j {
+            timeout-ms = <40>;
+            key-positions = <16 17>;
+            bindings = <&kp J>;
+            layers = <0>;
+        };
+
+        slash {
+            timeout-ms = <40>;
+            key-positions = <17 18>;
+            bindings = <&kp FSLH>;
+            layers = <0>;
+        };
+
+        britup {
+            timeout-ms = <50>;
+            key-positions = <1 2 3>;
+            bindings = <&kp C_BRI_UP>;
+            layers = <0>;
+        };
+
+        caps {
+            timeout-ms = <50>;
+            key-positions = <11 12 13>;
+            bindings = <&kp CAPS>;
+            layers = <0>;
+        };
+
+        britdn {
+            timeout-ms = <50>;
+            key-positions = <20 21 22>;
+            bindings = <&kp C_BRI_DN>;
+            layers = <0>;
+        };
+
+        volup {
+            timeout-ms = <50>;
+            key-positions = <6 7 8>;
+            bindings = <&kp C_VOL_UP>;
+            layers = <0>;
+        };
+
+        volmt {
+            timeout-ms = <50>;
+            key-positions = <16 17 18>;
+            bindings = <&kp C_MUTE>;
+            layers = <0>;
+        };
+
+        voldn {
+            timeout-ms = <50>;
+            key-positions = <25 26 27>;
+            bindings = <&kp C_VOL_DN>;
+            layers = <0>;
+        };
+
+        bspc {
+            timeout-ms = <50>;
+            key-positions = <21 22>;
+            bindings = <&kp BSPC>;
+            layers = <1>;
+        };
+
+        home {
+            timeout-ms = <50>;
+            key-positions = <6 7>;
+            bindings = <&kp HOME>;
+            layers = <1>;
+        };
+
+        end {
+            timeout-ms = <50>;
+            key-positions = <7 8>;
+            bindings = <&kp END>;
+            layers = <1>;
+        };
+
+        prev {
+            timeout-ms = <50>;
+            key-positions = <25 26>;
+            bindings = <&kp C_PREV>;
+            layers = <1>;
+        };
+
+        next {
+            timeout-ms = <50>;
+            key-positions = <26 27>;
+            bindings = <&kp C_NEXT>;
+            layers = <1>;
+        };
+
+        lpar {
+            timeout-ms = <50>;
+            key-positions = <12 13>;
+            bindings = <&kp LPAR>;
+            layers = <2>;
+        };
+
+        rpar {
+            timeout-ms = <50>;
+            key-positions = <16 17>;
+            bindings = <&kp RPAR>;
+            layers = <2>;
+        };
+
+        lbkt {
+            timeout-ms = <50>;
+            key-positions = <11 12>;
+            bindings = <&kp LBKT>;
+            layers = <2>;
+        };
+
+        rbkt {
+            timeout-ms = <50>;
+            key-positions = <17 18>;
+            bindings = <&kp RBKT>;
+            layers = <2>;
+        };
+
+        lbrc {
+            timeout-ms = <50>;
+            key-positions = <2 3>;
+            bindings = <&kp LBRC>;
+            layers = <2>;
+        };
+
+        rbrc {
+            timeout-ms = <50>;
+            key-positions = <6 7>;
+            bindings = <&kp RBRC>;
+            layers = <2>;
+        };
+
+        lt {
+            timeout-ms = <50>;
+            key-positions = <1 2>;
+            bindings = <&kp LT>;
+            layers = <2>;
+        };
+
+        gt {
+            timeout-ms = <50>;
+            key-positions = <7 8>;
+            bindings = <&kp GT>;
+            layers = <2>;
+        };
+
+        btclr {
+            timeout-ms = <50>;
+            key-positions = <10 19>;
+            bindings = <&bt BT_CLR>;
+            layers = <3>;
+        };
+
+        f11 {
+            timeout-ms = <50>;
+            key-positions = <20 21>;
+            bindings = <&kp F11>;
+            layers = <3>;
+        };
+
+        f12 {
+            timeout-ms = <50>;
+            key-positions = <21 22>;
+            bindings = <&kp F12>;
+            layers = <3>;
+        };
+
+        bt0 {
+            timeout-ms = <50>;
+            key-positions = <11 12>;
+            bindings = <&bt BT_SEL 0>;
+            layers = <3>;
+        };
+
+        btnxt {
+            timeout-ms = <50>;
+            key-positions = <12 13>;
+            bindings = <&bt BT_NXT>;
+            layers = <3>;
+        };
+
+        boot {
+            timeout-ms = <50>;
+            key-positions = <11 12 13>;
+            bindings = <&bootloader>;
+            layers = <3>;
+        };
+
+        scrl_left {
+            timeout-ms = <50>;
+            key-positions = <7 8>;
+            bindings = <&msc SCRL_LEFT>;
+            layers = <3>;
+        };
+
+        scrl_right {
+            timeout-ms = <50>;
+            key-positions = <6 7>;
+            bindings = <&msc SCRL_RIGHT>;
+            layers = <3>;
+        };
+    };
+
+    behaviors {
+        lm: layer_mod {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <150>;
+            quick-tap-ms = <200>;
+            bindings = <&mo>, <&sk>;
+        };
+
+        smt: sticky_mod_tap {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <150>;
+            quick-tap-ms = <200>;
+            bindings = <&sk>, <&kp>;
+        };
+
+        shftcmma: shift_comma {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp CMMA>, <&kp QMARK>;
+
+            mods = <(MOD_LSFT)>;
+        };
+
+        shftdot: shift_dot {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp DOT>, <&kp BANG>;
+
+            mods = <(MOD_LSFT)>;
+        };
+
+        dollar_percent: dollar_percent {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            bindings = <&kp DOLLAR>, <&kp PERCENT>;
+
+            tapping-term-ms = <150>;
+        };
+
+        conditional_layers {
+            compatible = "zmk,conditional-layers";
+
+            tri_layer {
+                if-layers = <1 2>;
+                then-layer = <3>;
+            };
+        };
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
         default_layer {
-            display-name = "Base";
             bindings = <
-                &kp A &kp B &kp C &kp D &kp E &kp F &kp G &kp H &kp I &kp J
-                &kp K &kp L &kp M &kp N &kp O &kp P &kp Q &kp R &kp S &kp T
-                &kp U &kp V &kp W &kp X &kp Y &kp Z &kp A &kp B
+&kp Q  &kp W  &kp E  &kp R  &kp T                  &kp Y           &kp U  &kp I      &kp O     &kp APOS
+&kp A  &kp S  &kp D  &kp F  &kp G                  &kp H           &kp N  &kp K      &kp L     &kp P
+       &kp X  &kp C  &kp V  &lm NAV LC(LA(LSHFT))  &lt SYMB SPACE  &kp M  &shftcmma  &shftdot
+            >;
+        };
+
+        nav_layer {
+            bindings = <
+&kp ESC    &sk RALT  &key_repeat  &caps_word  &mo SYMB   &kp PG_UP      &kp LBKT   &kp UP    &kp RBKT       &out OUT_TOG
+&sk LCTRL  &sk LALT  &sk LGUI     &sk LSHFT   &kp GLOBE  &kp PG_DN      &kp LEFT   &kp DOWN  &kp RIGHT      &kp ENTER
+           &kp TAB   &kp ENTER    &kp SPACE   &none      &lt SYMB BSPC  &kp LG(Z)  &kp C_PP  &kp LG(LS(Z))
+            >;
+        };
+
+        symbols_layer {
+            bindings = <
+&kp HASH  &kp N1  &kp N2  &kp N3  &kp STAR        &kp PLUS   &kp GRAVE         &kp AMPS         &kp PIPE         &kp BSLH
+&kp AT    &kp N4  &kp N5  &kp N6  &kp N0          &kp EQUAL  &smt LSHFT MINUS  &smt LGUI UNDER  &smt LALT COLON  &smt LCTRL SEMI
+          &kp N7  &kp N8  &kp N9  &lt NAV PERIOD  &none      &kp FSLH          &dollar_percent  &kp TILDE
+            >;
+        };
+
+        function_layer {
+            bindings = <
+&kp F1  &kp F2   &kp F3     &kp F4     &kp F5     &bt BT_SEL 0  &msc SCRL_DOWN  &mmv MOVE_UP    &msc SCRL_UP     &kp LS(LG(LC(N4)))
+&kp F9  &kp F10  &mkp RCLK  &mkp LCLK  &mkp MCLK  &bt BT_NXT    &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &kp LCTRL
+        &kp F6   &kp F7     &kp F8     &none      &none         &kp LSHFT       &kp LGUI        &kp LALT
             >;
         };
     };
