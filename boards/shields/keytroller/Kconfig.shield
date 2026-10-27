@@ -1,0 +1,2 @@
+config SHIELD_KEYTROLLER
+    def_bool $(shields_list_contains,keytroller)

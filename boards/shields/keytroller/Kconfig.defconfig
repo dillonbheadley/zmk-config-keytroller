@@ -1,0 +1,18 @@
+if SHIELD_KEYTROLLER
+
+# Name must be less than 16 characters long!
+config ZMK_KEYBOARD_NAME
+    default "Keytroller"
+
+config ZMK_POINTING
+    default y
+
+endif
+
+# --- Pinctrl Kconfig for part "unibody" ---
+if BOARD_NICE_NANO_V2 && SHIELD_KEYTROLLER
+
+config SPI
+    default y
+
+endif

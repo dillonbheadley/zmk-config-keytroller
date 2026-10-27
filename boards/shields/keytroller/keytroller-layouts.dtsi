@@ -1,0 +1,38 @@
+#include <physical_layouts.dtsi>
+
+/ {
+    physical_layout_keytroller: physical_layout_keytroller {
+        compatible = "zmk,physical-layout";
+        display-name = "Keytroller";
+        keys  //                     w   h    x    y     rot    rx    ry
+            = <&key_physical_attrs 100 100  750  650   27000   750   650>
+            , <&key_physical_attrs 100 100  800  550   27000   800   550>
+            , <&key_physical_attrs 100 100  825  450   27000   825   450>
+            , <&key_physical_attrs 100 100  800  350   27000   800   350>
+            , <&key_physical_attrs 100 100  775  250   27000   775   250>
+            , <&key_physical_attrs 100 100 1100  150    9000  1100   150>
+            , <&key_physical_attrs 100 100 1075  250    9000  1075   250>
+            , <&key_physical_attrs 100 100 1050  350    9000  1050   350>
+            , <&key_physical_attrs 100 100 1075  450    9000  1075   450>
+            , <&key_physical_attrs 100 100 1125  550    9000  1125   550>
+            , <&key_physical_attrs 100 100  650  650   27000   650   650>
+            , <&key_physical_attrs 100 100  700  550   27000   700   550>
+            , <&key_physical_attrs 100 100  725  450   27000   725   450>
+            , <&key_physical_attrs 100 100  700  350   27000   700   350>
+            , <&key_physical_attrs 100 100  675  250   27000   675   250>
+            , <&key_physical_attrs 100 100 1200  150    9000  1200   150>
+            , <&key_physical_attrs 100 100 1175  250    9000  1175   250>
+            , <&key_physical_attrs 100 100 1150  350    9000  1150   350>
+            , <&key_physical_attrs 100 100 1175  450    9000  1175   450>
+            , <&key_physical_attrs 100 100 1225  550    9000  1225   550>
+            , <&key_physical_attrs 100 100  600  550   27000   600   550>
+            , <&key_physical_attrs 100 100  625  450   27000   625   450>
+            , <&key_physical_attrs 100 100  600  350   27000   600   350>
+            , <&key_physical_attrs 100 100  575  250   27000   575   250>
+            , <&key_physical_attrs 100 100 1300  150    9000  1300   150>
+            , <&key_physical_attrs 100 100 1275  250    9000  1275   250>
+            , <&key_physical_attrs 100 100 1250  350    9000  1250   350>
+            , <&key_physical_attrs 100 100 1275  450    9000  1275   450>
+            ;
+    };
+};
